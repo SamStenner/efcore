@@ -1,21 +1,21 @@
-# Repository
+# Repositorio
 
-[![build status](https://img.shields.io/azure-devops/build/dnceng-public/public/17/main)](https://dev.azure.com/dnceng-public/public/_build?definitionId=17) [![test results](https://img.shields.io/azure-devops/tests/dnceng-public/public/17/main)](https://dev.azure.com/dnceng-public/public/_build?definitionId=17)
+[![estado de compilación](https://img.shields.io/azure-devops/build/dnceng-public/public/17/main)](https://dev.azure.com/dnceng-public/public/_build?definitionId=17) [![resultados de pruebas](https://img.shields.io/azure-devops/tests/dnceng-public/public/17/main)](https://dev.azure.com/dnceng-public/public/_build?definitionId=17)
 
-This repository is home to the following [.NET Foundation](https://dotnetfoundation.org/) projects. These projects are maintained by [Microsoft](https://github.com/microsoft) and licensed under the [MIT License](LICENSE.txt).
+Este repositorio alberga los siguientes proyectos de la [.NET Foundation](https://dotnetfoundation.org/). Estos proyectos son mantenidos por [Microsoft](https://github.com/microsoft) y están licenciados bajo la [Licencia MIT](LICENSE.txt).
 
 * [Entity Framework Core](#entity-framework-core)
 * [Microsoft.Data.Sqlite](#microsoftdatasqlite)
 
 ## <img alt="EF" src="./logo/ef-logo.png" width="32"/> Entity Framework Core
 
-[![latest version](https://img.shields.io/nuget/v/Microsoft.EntityFrameworkCore)](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore) [![preview version](https://img.shields.io/nuget/vpre/Microsoft.EntityFrameworkCore)](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/absoluteLatest) [![downloads](https://img.shields.io/nuget/dt/Microsoft.EntityFrameworkCore)](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore)
+[![última versión](https://img.shields.io/nuget/v/Microsoft.EntityFrameworkCore)](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore) [![versión preliminar](https://img.shields.io/nuget/vpre/Microsoft.EntityFrameworkCore)](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/absoluteLatest) [![descargas](https://img.shields.io/nuget/dt/Microsoft.EntityFrameworkCore)](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore)
 
-EF Core is a modern object-database mapper for .NET. It supports LINQ queries, change tracking, updates, and schema migrations. EF Core works with SQL Server, Azure SQL Database, SQLite, Azure Cosmos DB, MariaDB, MySQL, PostgreSQL, and other databases through a provider plugin API.
+EF Core es un mapeador objeto–base de datos moderno para .NET. Admite consultas LINQ, seguimiento de cambios, actualizaciones y migraciones de esquema. EF Core funciona con SQL Server, Azure SQL Database, SQLite, Azure Cosmos DB, MariaDB, MySQL, PostgreSQL y otras bases de datos a través de una API de complementos de proveedor.
 
-### Installation
+### Instalación
 
-EF Core is available on [NuGet](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore). Install the provider package corresponding to your target database. See the [list of providers](https://docs.microsoft.com/ef/core/providers/) in the docs for additional databases.
+EF Core está disponible en [NuGet](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore). Instala el paquete del proveedor correspondiente a tu base de datos de destino. Consulta la [lista de proveedores](https://docs.microsoft.com/ef/core/providers/) en la documentación para bases de datos adicionales.
 
 ```sh
 dotnet add package Microsoft.EntityFrameworkCore.SqlServer
@@ -23,78 +23,78 @@ dotnet add package Microsoft.EntityFrameworkCore.Sqlite
 dotnet add package Microsoft.EntityFrameworkCore.Cosmos
 ```
 
-Use the `--version` option to specify a [preview version](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/absoluteLatest) to install.
+Usa la opción `--version` para especificar una [versión preliminar](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/absoluteLatest) a instalar.
 
-### Daily builds
+### Compilaciones diarias
 
-We recommend using the [daily builds](docs/DailyBuilds.md) to get the latest code and provide feedback on EF Core. These builds contain latest features and bug fixes; previews and official releases lag significantly behind.
+Recomendamos usar las [compilaciones diarias](docs/DailyBuilds.md) para obtener el código más reciente y proporcionar comentarios sobre EF Core. Estas compilaciones contienen las últimas características y correcciones de errores; las vistas previas y los lanzamientos oficiales van con un rezago significativo.
 
-### Basic usage
+### Uso básico
 
-The following code demonstrates basic usage of EF Core. For a full tutorial configuring the `DbContext`, defining the model, and creating the database, see [getting started](https://docs.microsoft.com/ef/core/get-started/) in the docs.
+El siguiente código demuestra el uso básico de EF Core. Para un tutorial completo sobre cómo configurar el `DbContext`, definir el modelo y crear la base de datos, consulta [introducción](https://docs.microsoft.com/ef/core/get-started/) en la documentación.
 
 ```cs
 using var db = new BloggingContext();
 
-// Inserting data into the database
+// Inserción de datos en la base de datos
 db.Add(new Blog { Url = "http://blogs.msdn.com/adonet" });
 db.SaveChanges();
 
-// Querying
+// Consulta
 var blog = db.Blogs
     .OrderBy(b => b.BlogId)
     .First();
 
-// Updating
+// Actualización
 blog.Url = "https://devblogs.microsoft.com/dotnet";
 blog.Posts.Add(
     new Post
     {
         Title = "Hello World",
-        Content = "I wrote an app using EF Core!"
+        Content = "¡Escribí una aplicación usando EF Core!"
     });
 db.SaveChanges();
 
-// Deleting
+// Eliminación
 db.Remove(blog);
 db.SaveChanges();
 ```
 
-### Build from source
+### Compilar desde el código fuente
 
-Most people use EF Core by installing pre-build NuGet packages, as shown above. Alternately, [the code can be built and packages can be created directly on your development machine](./docs/getting-and-building-the-code.md).
+La mayoría de las personas usan EF Core instalando paquetes de NuGet precompilados, como se muestra arriba. Alternativamente, [el código puede compilarse y los paquetes pueden crearse directamente en tu máquina de desarrollo](./docs/getting-and-building-the-code.md).
 
-### Contributing
+### Contribuciones
 
-We welcome community pull requests for bug fixes, enhancements, and documentation. See [How to contribute](./.github/CONTRIBUTING.md) for more information.
+Aceptamos pull requests de la comunidad para correcciones de errores, mejoras y documentación. Consulta [Cómo contribuir](./.github/CONTRIBUTING.md) para más información.
 
-### Getting support
+### Obtener soporte
 
-If you have a specific question about using these projects, we encourage you to [ask it on Stack Overflow](https://stackoverflow.com/questions/tagged/entity-framework-core*?tab=Votes). If you encounter a bug or would like to request a feature, [submit an issue](https://github.com/dotnet/efcore/issues/new/choose). For more details, see [getting support](.github/SUPPORT.md).
+Si tienes una pregunta específica sobre el uso de estos proyectos, te recomendamos [hacerla en Stack Overflow](https://stackoverflow.com/questions/tagged/entity-framework-core*?tab=Votes). Si encuentras un error o deseas solicitar una característica, [crea un issue](https://github.com/dotnet/efcore/issues/new/choose). Para más detalles, consulta [obtener soporte](.github/SUPPORT.md).
 
 ## Microsoft.Data.Sqlite
 
-[![latest version](https://img.shields.io/nuget/v/Microsoft.Data.Sqlite)](https://www.nuget.org/packages/Microsoft.Data.Sqlite) [![preview version](https://img.shields.io/nuget/vpre/Microsoft.Data.Sqlite)](https://www.nuget.org/packages/Microsoft.Data.Sqlite/absoluteLatest) [![downloads](https://img.shields.io/nuget/dt/Microsoft.Data.Sqlite.Core)](https://www.nuget.org/packages/Microsoft.Data.Sqlite)
+[![última versión](https://img.shields.io/nuget/v/Microsoft.Data.Sqlite)](https://www.nuget.org/packages/Microsoft.Data.Sqlite) [![versión preliminar](https://img.shields.io/nuget/vpre/Microsoft.Data.Sqlite)](https://www.nuget.org/packages/Microsoft.Data.Sqlite/absoluteLatest) [![descargas](https://img.shields.io/nuget/dt/Microsoft.Data.Sqlite.Core)](https://www.nuget.org/packages/Microsoft.Data.Sqlite)
 
-Microsoft.Data.Sqlite is a lightweight ADO.NET provider for SQLite. The EF Core provider for SQLite is built on top of this library. However, it can also be used independently or with other data access libraries.
+Microsoft.Data.Sqlite es un proveedor ADO.NET ligero para SQLite. El proveedor de EF Core para SQLite está construido sobre esta biblioteca. Sin embargo, también puede usarse de forma independiente o con otras bibliotecas de acceso a datos.
 
-### Installation
+### Instalación
 
-The latest stable version is available on [NuGet](https://www.nuget.org/packages/Microsoft.Data.Sqlite).
+La última versión estable está disponible en [NuGet](https://www.nuget.org/packages/Microsoft.Data.Sqlite).
 
 ```sh
 dotnet add package Microsoft.Data.Sqlite
 ```
 
-Use the `--version` option to specify a [preview version](https://www.nuget.org/packages/Microsoft.Data.Sqlite/absoluteLatest) to install.
+Usa la opción `--version` para especificar una [versión preliminar](https://www.nuget.org/packages/Microsoft.Data.Sqlite/absoluteLatest) a instalar.
 
-### Daily builds
+### Compilaciones diarias
 
-We recommend using the [daily builds](docs/DailyBuilds.md) to get the latest code and provide feedback on Microsoft.Data.Sqlite. These builds contain latest features and bug fixes; previews and official releases lag significantly behind.
+Recomendamos usar las [compilaciones diarias](docs/DailyBuilds.md) para obtener el código más reciente y proporcionar comentarios sobre Microsoft.Data.Sqlite. Estas compilaciones contienen las últimas características y correcciones de errores; las vistas previas y los lanzamientos oficiales van con un rezago significativo.
 
-### Basic usage
+### Uso básico
 
-This library implements the common [ADO.NET](https://docs.microsoft.com/dotnet/framework/data/adonet/) abstractions for connections, commands, data readers, and so on. For more information, see [Microsoft.Data.Sqlite](https://docs.microsoft.com/dotnet/standard/data/sqlite/) on Microsoft Docs.
+Esta biblioteca implementa las abstracciones comunes de [ADO.NET](https://docs.microsoft.com/dotnet/framework/data/adonet/) para conexiones, comandos, lectores de datos, etc. Para más información, consulta [Microsoft.Data.Sqlite](https://docs.microsoft.com/dotnet/standard/data/sqlite/) en Microsoft Docs.
 
 ```cs
 using var connection = new SqliteConnection("Data Source=Blogs.db");
@@ -110,24 +110,24 @@ while (reader.Read())
 }
 ```
 
-### Build from source
+### Compilar desde el código fuente
 
-Most people use Microsoft.Data.Sqlite by installing pre-build NuGet packages, as shown above. Alternately, [the code can be built and packages can be created directly on your development machine](./docs/getting-and-building-the-code.md).
+La mayoría de las personas usan Microsoft.Data.Sqlite instalando paquetes de NuGet precompilados, como se muestra arriba. Alternativamente, [el código puede compilarse y los paquetes pueden crearse directamente en tu máquina de desarrollo](./docs/getting-and-building-the-code.md).
 
-### Contributing
+### Contribuciones
 
-We welcome community pull requests for bug fixes, enhancements, and documentation. See [How to contribute](./.github/CONTRIBUTING.md) for more information.
+Aceptamos pull requests de la comunidad para correcciones de errores, mejoras y documentación. Consulta [Cómo contribuir](./.github/CONTRIBUTING.md) para más información.
 
-### Getting support
+### Obtener soporte
 
-If you have a specific question about using these projects, we encourage you to [ask it on Stack Overflow](https://stackoverflow.com/questions/tagged/microsoft.data.sqlite). If you encounter a bug or would like to request a feature, [submit an issue](https://github.com/dotnet/efcore/issues/new/choose). For more details, see [getting support](.github/SUPPORT.md).
+Si tienes una pregunta específica sobre el uso de estos proyectos, te recomendamos [hacerla en Stack Overflow](https://stackoverflow.com/questions/tagged/microsoft.data.sqlite). Si encuentras un error o deseas solicitar una característica, [crea un issue](https://github.com/dotnet/efcore/issues/new/choose). Para más detalles, consulta [obtener soporte](.github/SUPPORT.md).
 
-## See also
+## Consulta también
 
-* [Documentation](https://docs.microsoft.com/ef/core/)
-* [Roadmap](https://docs.microsoft.com/ef/core/what-is-new/roadmap)
-* [Weekly status updates](https://github.com/dotnet/efcore/issues/23884)
-* [Release planning process](https://docs.microsoft.com/ef/core/what-is-new/release-planning)
-* [How to write an EF Core provider](https://docs.microsoft.com/ef/core/providers/writing-a-provider)
-* [Security](./docs/security.md)
-* [Code of conduct](.github/CODE_OF_CONDUCT.md)
+* [Documentación](https://docs.microsoft.com/ef/core/)
+* [Hoja de ruta](https://docs.microsoft.com/ef/core/what-is-new/roadmap)
+* [Actualizaciones de estado semanales](https://github.com/dotnet/efcore/issues/23884)
+* [Proceso de planificación de lanzamientos](https://docs.microsoft.com/ef/core/what-is-new/release-planning)
+* [Cómo escribir un proveedor de EF Core](https://docs.microsoft.com/ef/core/providers/writing-a-provider)
+* [Seguridad](./docs/security.md)
+* [Código de conducta](.github/CODE_OF_CONDUCT.md)
